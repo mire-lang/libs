@@ -3,3 +3,6 @@
 bin/
 mire/
 
+
+# Private signing keys (never commit)
+*.pem

@@ -5,6 +5,7 @@
   "generated": "2026-11-12T00:00:00Z",
   "expires": "2026-12-12T00:00:00Z",
   "public-key": "MCowBQYDK2VwAyEABsAYY6MxBE8KLOIcEesufcufkCLJMiOyeLcayCq2QGk=",
+  "public-key-raw": "BsAYY6MxBE8KLOIcEesufcufkCLJMiOyeLcayCq2QGk=",
   "trust-policy": 1,
   "url": "https://github.com/mire-lang/libs/releases/download/packages-v2",
   "mirrors": [],

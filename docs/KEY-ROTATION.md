@@ -7,11 +7,18 @@ clients can verify the index without a separate key exchange.
 ## Current key
 
 - Algorithm: Ed25519
-- Public key (base64 SubjectPublicKeyInfo, stored in `registry.json`):
+- Public key, base64 SubjectPublicKeyInfo (`public-key` in `registry.json`):
   `MCowBQYDK2VwAyEABsAYY6MxBE8KLOIcEesufcufkCLJMiOyeLcayCq2QGk=`
+- Public key, base64 raw 32-byte form (`public-key-raw` in `registry.json`):
+  `BsAYY6MxBE8KLOIcEesufcufkCLJMiOyeLcayCq2QGk=`
 - SHA-256 fingerprint of the DER public key:
   `12e6740a6f5a5bc8ecc976de78a53a7097d9373128bce7021598bd6b5f4c91fa`
 - Introduced: 2026-11-12 (registry serial 64)
+
+`owl reg sync` verifies `index.toml` in-process with Kioto's Ed25519 binding,
+which takes the raw 32-byte key rather than a DER/PEM document. Both spellings
+are published: `public-key` for tools that expect SubjectPublicKeyInfo, and
+`public-key-raw` for the verifier.
 
 ### Private key location
 

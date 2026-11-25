@@ -90,7 +90,7 @@ install_path = "~/.owl/libs/mire@2.1.0-beta"
 
 [[packages]]
 name = "sdl"
-version = "1.0.1"
+version = "1.3.1"
 description = "SDL bindings for Mire — SDL2 and SDL3, split by functional area"
 author = "mire-lang"
 compiler = ">=0.15.0"
@@ -115,17 +115,18 @@ abi = 1
 language = ">=0.15.0"
 method = "clone"
 repo = "mire-lang/sqlite"
-ref = "master"
-commit = ""
+ref = "release/v0.1.0"
+commit = "4fbc6fef0c703920c2bcb3cc2a70c20ed9445775"
 default = true
+branch = "release/v0.1.0"
 
 # ── wasm ──────────────────────────────────────────────────────────────
 # Single version: latest only
 
 [[packages]]
 name = "wasm"
-version = "0.2.0"
-description = "WASI host primitives for Mire (host, fetch, storage, canvas, memory)"
+version = "0.3.0"
+description = "WASI host primitives for Mire (host, memory)"
 author = "mire-lang"
 compiler = ">=0.15.0"
 abi = 1
@@ -141,7 +142,7 @@ default = true
 
 [[packages]]
 name = "avenys"
-version = "4.4.42"
+version = "4.4.44"
 description = "Mire compiler (Avenys) — compiler binary and runtime/PAL sources"
 author = "mire-lang"
 compiler = ">=0.15.0"
@@ -149,9 +150,9 @@ abi = 1
 language = ">=0.15.0"
 method = "release"
 repo = "mire-lang/Avenys-rust"
-tag = "v4.4.42"
+tag = "v4.4.44"
 asset = "mire-compiler-x86_64-unknown-linux-gnu.tar.gz"
-sha256 = "6824d10a5cb251697832dce969236555d6b089df77a91e1a09541435778a0373"
+sha256 = "4365be9da50b72454e0fa1d455924767aaad6c52b8e6aaeb528ab0a1a6b583fa"
 default = true
 
 # ── owl ───────────────────────────────────────────────────────────────
@@ -159,7 +160,7 @@ default = true
 
 [[packages]]
 name = "owl"
-version = "1.6.2"
+version = "1.6.12"
 description = "Package and project manager for the Mire (Avenys) language"
 author = "mire-lang"
 compiler = ">=0.15.0"
@@ -167,9 +168,9 @@ abi = 1
 language = ">=0.15.0"
 method = "release"
 repo = "mire-lang/owl"
-tag = "v1.6.2"
+tag = "v1.6.12"
 asset = "owl-linux-x86_64.tar.gz"
-sha256 = "bd7d92f951782723328a90d4b38c4ec3ff06074f669d3ae7b8400624e0033dd6"
+sha256 = "08ae1b9f5300b559f5ae526d045fa48325a8ea07152fa3f0ffb9327d0d673136"
 default = true
 
 # ── ilogical ──────────────────────────────────────────────────────────
@@ -185,7 +186,7 @@ abi = 1
 language = ">=0.15.0"
 method = "clone"
 repo = "mire-lang/ilogical"
-ref = "v0.1.0"
-commit = "f0ac5be23fad6c5bbf760d345be58b41a2f4b027"
+ref = "main"
+commit = "a5264d89de8f0d888f301fdc842fa8a9fdf9b969"
 default = true
 install_path = "~/.owl/libs/ilogical@0.1.0"

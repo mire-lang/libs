@@ -11,7 +11,7 @@
 #   ~/.owl/libs/<name>@<version>
 # Default symlinks:
 #   ~/.owl/libs/kioto  ->  ~/.owl/libs/kioto@3.1.0   (default = latest)
-#   ~/.owl/libs/mire   ->  ~/.owl/libs/mire@2.1.0-beta (default = latest beta)
+#   ~/.owl/libs/mire   ->  ~/.owl/libs/mire@2.1.4-beta (default = latest beta)
 
 # ── kioto ─────────────────────────────────────────────────────────────
 # 2.5.0 — stable, maintained on release/2.5.0 branch (separate, deprecated later)
@@ -51,7 +51,7 @@ install_path = "~/.owl/libs/kioto@3.1.0"
 
 # ── mire ──────────────────────────────────────────────────────────────
 # 1.2.4 — previous stable, maintained on release/1.2.4 branch
-# 2.1.0-beta — latest, default (main branch), symlink mire -> mire@2.1.0-beta
+# 2.1.4-beta — latest, default (main branch), symlink mire -> mire@2.1.4-beta
 
 [[packages]]
 name = "mire"
@@ -71,7 +71,7 @@ install_path = "~/.owl/libs/mire@1.2.4"
 
 [[packages]]
 name = "mire"
-version = "2.1.0-beta"
+version = "2.1.4-beta"
 description = "Library for the Mire language — stdlib reorganization (beta)"
 author = "mire-lang"
 compiler = ">=0.15.0"
@@ -83,7 +83,7 @@ ref = "main"
 commit = ""
 default = true
 branch = "main"
-install_path = "~/.owl/libs/mire@2.1.0-beta"
+install_path = "~/.owl/libs/mire@2.1.4-beta"
 
 # ── sdl ───────────────────────────────────────────────────────────────
 # Single version: latest only

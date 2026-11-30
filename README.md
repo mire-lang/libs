@@ -8,7 +8,7 @@ Repository: https://github.com/mire-lang/libs
 
 | Package | Version(s) | Method | Description | Repository |
 |---------|------------|--------|-------------|------------|
-| mire | 2.1.0-beta (default), 1.2.4 | clone | Core library — vec, map, str, maybe, result, arr, std macros | https://github.com/mire-lang/mire-lib |
+| mire | 2.1.4-beta (default), 1.2.4 | clone | Core library — vec, map, str, maybe, result, arr, std macros | https://github.com/mire-lang/mire-lib |
 | kioto | 3.1.0 (default), 2.5.0 | clone | Standard library — core types, collections, I/O, networking, crypto | https://github.com/mire-lang/Kioto |
 | sdl | 1.3.1 | clone | SDL2 + SDL3 bindings — video, rendering, audio, events | https://github.com/mire-lang/SDL |
 | sqlite | 0.1.0 | clone | SQLite FFI bindings | https://github.com/mire-lang/sqlite |

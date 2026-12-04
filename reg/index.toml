@@ -116,6 +116,11 @@ branch = "master"
 
 # ── sqlite ────────────────────────────────────────────────────────────
 # Single version: latest only
+#
+# The commit is pinned because the branch is the release line of the
+# package and the pin names the exact tree that was tested: the native
+# settings of the package live in the section Owl reads, so the linker
+# knows about `sqlite3` and the package links.
 
 [[packages]]
 name = "sqlite"
@@ -128,7 +133,7 @@ language = ">=0.15.0"
 method = "clone"
 repo = "mire-lang/sqlite"
 ref = "release/v0.1.0"
-commit = "edc265ccd63f6fcb849538fa99c4c589e2d9f379"
+commit = "6cdfe6df655d6e81e78d6a3d4a54d5c9a9d6144c"
 default = true
 branch = "release/v0.1.0"
 

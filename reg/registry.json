@@ -1,9 +1,9 @@
 {
   "name": "MOR",
   "protocol": 1,
-  "serial": 65,
-  "generated": "2026-11-25T00:00:00Z",
-  "expires": "2026-12-25T00:00:00Z",
+  "serial": 66,
+  "generated": "2026-12-04T00:00:00Z",
+  "expires": "2027-01-03T00:00:00Z",
   "public-key": "MCowBQYDK2VwAyEABsAYY6MxBE8KLOIcEesufcufkCLJMiOyeLcayCq2QGk=",
   "public-key-raw": "BsAYY6MxBE8KLOIcEesufcufkCLJMiOyeLcayCq2QGk=",
   "trust-policy": 1,
@@ -51,9 +51,12 @@
     },
     "wasm": {
       "versions": [
-        "0.3.0"
+        "0.3.1"
       ],
-      "default": "0.3.0"
+      "default": "0.3.1",
+      "branches": {
+        "0.3.1": "latest"
+      }
     },
     "ilogical": {
       "versions": [

@@ -116,7 +116,7 @@ language = ">=0.15.0"
 method = "clone"
 repo = "mire-lang/sqlite"
 ref = "release/v0.1.0"
-commit = "4fbc6fef0c703920c2bcb3cc2a70c20ed9445775"
+commit = "edc265ccd63f6fcb849538fa99c4c589e2d9f379"
 default = true
 branch = "release/v0.1.0"
 

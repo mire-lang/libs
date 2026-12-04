@@ -15,7 +15,12 @@
 
 # ── kioto ─────────────────────────────────────────────────────────────
 # 2.5.0 — stable, maintained on release/2.5.0 branch (separate, deprecated later)
-# 3.1.0 — latest, default (main branch), symlink kioto -> kioto@3.1.0
+# 3.1.0 — latest, default (Kioto-V3.0.0 branch), symlink kioto -> kioto@3.1.0
+#
+# The branch carries the version that calls the platform layer of the
+# standard library. `main` carries the version before the migration, whose
+# modules declare the symbols of the C platform layer: those symbols are not
+# in the compiler any more, so a package installed from `main` does not link.
 
 [[packages]]
 name = "kioto"
@@ -43,15 +48,21 @@ abi = 1
 language = ">=0.15.0"
 method = "clone"
 repo = "mire-lang/Kioto"
-ref = "main"
+ref = "Kioto-V3.0.0"
 commit = ""
 default = true
-branch = "main"
+branch = "Kioto-V3.0.0"
 install_path = "~/.owl/libs/kioto@3.1.0"
 
 # ── mire ──────────────────────────────────────────────────────────────
 # 1.2.4 — previous stable, maintained on release/1.2.4 branch
-# 2.1.4-beta — latest, default (main branch), symlink mire -> mire@2.1.4-beta
+# 2.1.4-beta — latest, default (feature/pal-handle-table branch),
+#             symlink mire -> mire@2.1.4-beta
+#
+# The branch carries the version that publishes every category of the
+# platform layer under a `pal_` name as well, and the handle table the
+# categories share. `main` carries the platform layer without them, so a
+# package that loads `mire::pal::pal_fs` does not find it there.
 
 [[packages]]
 name = "mire"
@@ -79,10 +90,10 @@ abi = 1
 language = ">=0.15.0"
 method = "clone"
 repo = "mire-lang/mire-lib"
-ref = "main"
+ref = "feature/pal-handle-table"
 commit = ""
 default = true
-branch = "main"
+branch = "feature/pal-handle-table"
 install_path = "~/.owl/libs/mire@2.1.4-beta"
 
 # ── sdl ───────────────────────────────────────────────────────────────
@@ -101,6 +112,7 @@ repo = "mire-lang/SDL"
 ref = "master"
 commit = ""
 default = true
+branch = "master"
 
 # ── sqlite ────────────────────────────────────────────────────────────
 # Single version: latest only
@@ -140,6 +152,7 @@ repo = "mire-lang/wasm-lib"
 ref = "latest"
 commit = ""
 default = true
+branch = "latest"
 
 # ── avenys ────────────────────────────────────────────────────────────
 # Compiler package (not a library, but tracked in registry)
@@ -179,6 +192,10 @@ default = true
 
 # ── ilogical ──────────────────────────────────────────────────────────
 # Logical data processing: values, JSON, TOML, binary, schemas, HTTP, URLs
+#
+# The branch carries the version that reaches the host through the platform
+# layer of the standard library. `main` carries the version that declares
+# the symbols of the C platform layer, which the compiler no longer has.
 
 [[packages]]
 name = "ilogical"
@@ -190,7 +207,8 @@ abi = 1
 language = ">=0.15.0"
 method = "clone"
 repo = "mire-lang/ilogical"
-ref = "main"
-commit = "a5264d89de8f0d888f301fdc842fa8a9fdf9b969"
+ref = "fix/platform-layer-in-mire"
+commit = ""
 default = true
+branch = "fix/platform-layer-in-mire"
 install_path = "~/.owl/libs/ilogical@0.1.0"

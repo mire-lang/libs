@@ -34,7 +34,7 @@ migration branches:
 |---------|---------|--------|
 | mire | 2.1.4-beta | `feature/pal-handle-table` |
 | kioto | 3.1.0 | `Kioto-V3.0.0` |
-| sqlite | 0.1.0 | `release/v0.1.0` (pinned to the commit that fixes the runtime symbol) |
+| sqlite | 0.1.0 | `release/v0.1.0` (pinned to the commit that links the package) |
 | wasm | 0.3.1 | `latest` of `mire-lang/wasm-lib` |
 | ilogical | 0.1.0 | `fix/platform-layer-in-mire` |
 
@@ -84,7 +84,7 @@ verifies `reg/index.toml.sig` on every sync and refuses to use an unsigned or
 invalid index.
 
 The signing key was rotated on 2026-11-12 (serial 64) because the previous
-private key was lost. The index is at serial 67 as of 2026-12-04. See [docs/KEY-ROTATION.md](docs/KEY-ROTATION.md) for the
+private key was lost. The index is at serial 68 as of 2026-12-04. See [docs/KEY-ROTATION.md](docs/KEY-ROTATION.md) for the
 current public key, its fingerprint and the re-signing procedure. Clients that
 already trusted the retired key must re-add the registry once.
 

@@ -157,42 +157,67 @@ pub enum Result[T, E] {
 extern lib "c" "libc.so.6"
 
 # Private — only usable within this module
-extern fn pal_custom_op: (x :i64) :i64 lib "c"
+extern fn my_custom_op: (x :i64) :i64 lib "c"
 
 # Public — exported to consumers
-pub extern fn pal_public_op: (x :i64) :i64 lib "c"
+pub extern fn my_public_op: (x :i64) :i64 lib "c"
 
 # Wrapper for safe usage
 pub fn custom_op: (x :i64) :i64 {
-    return pal_custom_op(x)
+    return my_custom_op(x)
 }
 ```
 
-## PAL (Platform Abstraction Layer)
+## The platform layer
 
-Libraries that need C interop define extern functions binding to PAL symbols in `_pal.mire`:
-
-```mire
-# _pal.mire (private submodule)
-module _pal
-
-extern fn pal_my_func: (arg :str) :str lib "c"
-```
-
-Then wrap in a public API:
+The platform layer — the filesystem, the processes, the sockets, the clock, the
+environment — is Mire code in the standard library, in `mire/src/pal/`, one
+file per category. A library that needs the host loads the category it wants:
 
 ```mire
 # mod.mire
 module mylib
-load mylib::_pal
+load mire::pal::fs
 
-pub fn my_func: (arg :&str) :str {
-    return pal_my_func(*arg)
+pub fn my_func: (arg :&str) :bool {
+    return fs::exists(arg)
 }
 ```
 
-The actual C implementation lives in `mire/src/pal/linux/`. Add your PAL function there
-and declare it in `pal.h`.
+A category and a module of the same name would put two different `fs::write`
+declarations under one name in the same program, so every category is
+published twice: under its own name and under a `pal_` name. A library that
+has an `fs` module of its own loads `mire::pal::pal_fs` instead.
+
+The calls are named by the category, so a library that wants its own
+vocabulary wraps them in a private module:
+
+```mire
+# _externs.mire (private submodule)
+module _externs
+
+load mire::pal::pal_fs
+
+pub fn my_exists: (path :&str) :bool { return mire::pal::pal_fs::exists(path) }
+```
+
+A library that needs its own C interop declares the extern itself:
+
+```mire
+extern fn my_c_func: (arg :&str) :i64 lib "c"
+```
+
+The C implementation is then the library's own, and the symbols it declares
+have to be in the allowlist when the manifest says `mode = "strict"` — and so
+do the symbols the platform layer reaches, because the allowlist is checked
+for the loaded modules too:
+
+```toml
+[security]
+mode = "strict"
+externs = ["my_c_func", "open", "read", "write", "close"]
+extern-libs = ["c"]
+```
 
 ## Consuming libraries
 

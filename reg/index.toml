@@ -10,12 +10,18 @@
 # Multi-version packages use version-suffixed directory names:
 #   ~/.owl/libs/<name>@<version>
 # Default symlinks:
-#   ~/.owl/libs/kioto  ->  ~/.owl/libs/kioto@3.1.0   (default = latest)
-#   ~/.owl/libs/mire   ->  ~/.owl/libs/mire@2.1.0-beta (default = latest beta)
+#   ~/.owl/libs/kioto  ->  ~/.owl/libs/kioto@3.1.1   (default = latest)
+#   ~/.owl/libs/mire   ->  ~/.owl/libs/mire@2.1.5-beta (default = latest beta)
 
 # ── kioto ─────────────────────────────────────────────────────────────
 # 2.5.0 — stable, maintained on release/2.5.0 branch (separate, deprecated later)
-# 3.1.0 — latest, default (main branch), symlink kioto -> kioto@3.1.0
+# 3.1.0 — pinned to the commit before the release bump
+# 3.1.1 — latest, default (Kioto-V3.0.0 branch), symlink kioto -> kioto@3.1.1
+#
+# The branch carries the version that calls the platform layer of the
+# standard library. `main` carries the version before the migration, whose
+# modules declare the symbols of the C platform layer: those symbols are not
+# in the compiler any more, so a package installed from `main` does not link.
 
 [[packages]]
 name = "kioto"
@@ -43,15 +49,38 @@ abi = 1
 language = ">=0.15.0"
 method = "clone"
 repo = "mire-lang/Kioto"
-ref = "main"
-commit = ""
-default = true
-branch = "main"
+ref = "Kioto-V3.0.0"
+commit = "553ac4f7e52a9416e5b88920c7e3dbb4cf513ad5"
+default = false
+branch = "Kioto-V3.0.0"
 install_path = "~/.owl/libs/kioto@3.1.0"
+
+[[packages]]
+name = "kioto"
+version = "3.1.1"
+description = "Standard library for Mire — core types, collections, I/O, networking, crypto"
+author = "mire-lang"
+compiler = ">=0.15.0"
+abi = 1
+language = ">=0.15.0"
+method = "clone"
+repo = "mire-lang/Kioto"
+ref = "Kioto-V3.0.0"
+commit = "aaae9882825edc2485664a78a479eb10ccd3a7a0"
+default = true
+branch = "Kioto-V3.0.0"
+install_path = "~/.owl/libs/kioto@3.1.1"
 
 # ── mire ──────────────────────────────────────────────────────────────
 # 1.2.4 — previous stable, maintained on release/1.2.4 branch
-# 2.1.0-beta — latest, default (main branch), symlink mire -> mire@2.1.0-beta
+# 2.1.4-beta — pinned to the commit before the release bump
+# 2.1.5-beta — latest, default (feature/pal-handle-table branch),
+#             symlink mire -> mire@2.1.5-beta
+#
+# The branch carries the version that publishes every category of the
+# platform layer under a `pal_` name as well, and the handle table the
+# categories share. `main` carries the platform layer without them, so a
+# package that loads `mire::pal::pal_fs` does not find it there.
 
 [[packages]]
 name = "mire"
@@ -71,7 +100,7 @@ install_path = "~/.owl/libs/mire@1.2.4"
 
 [[packages]]
 name = "mire"
-version = "2.1.0-beta"
+version = "2.1.4-beta"
 description = "Library for the Mire language — stdlib reorganization (beta)"
 author = "mire-lang"
 compiler = ">=0.15.0"
@@ -79,14 +108,31 @@ abi = 1
 language = ">=0.15.0"
 method = "clone"
 repo = "mire-lang/mire-lib"
-ref = "main"
-commit = ""
+ref = "feature/pal-handle-table"
+commit = "ff685016fcf4faf4ee3a5ebf0811101df51f90ac"
+default = false
+branch = "feature/pal-handle-table"
+install_path = "~/.owl/libs/mire@2.1.4-beta"
+
+[[packages]]
+name = "mire"
+version = "2.1.5-beta"
+description = "Library for the Mire language — stdlib reorganization (beta)"
+author = "mire-lang"
+compiler = ">=0.15.0"
+abi = 1
+language = ">=0.15.0"
+method = "clone"
+repo = "mire-lang/mire-lib"
+ref = "feature/pal-handle-table"
+commit = "e104c0fdf0408322ad4432b4d3e19b129adb05a2"
 default = true
-branch = "main"
-install_path = "~/.owl/libs/mire@2.1.0-beta"
+branch = "feature/pal-handle-table"
+install_path = "~/.owl/libs/mire@2.1.5-beta"
 
 # ── sdl ───────────────────────────────────────────────────────────────
-# Single version: latest only
+# 1.3.1 — pinned to the commit that `master` carried before the 1.3.2 work
+# 1.3.2 — latest, default (pr/1.3.1 branch), with the `conv` wrappers
 
 [[packages]]
 name = "sdl"
@@ -99,11 +145,33 @@ language = ">=0.15.0"
 method = "clone"
 repo = "mire-lang/SDL"
 ref = "master"
-commit = ""
+commit = "d10018ec033df939ffe2477a43528acbb41081d5"
+default = false
+branch = "master"
+
+[[packages]]
+name = "sdl"
+version = "1.3.2"
+description = "SDL bindings for Mire — SDL2 and SDL3, split by functional area"
+author = "mire-lang"
+compiler = ">=0.15.0"
+abi = 1
+language = ">=0.15.0"
+method = "clone"
+repo = "mire-lang/SDL"
+ref = "pr/1.3.1"
+commit = "c86e33adfe1960f388196d0f310c13c8c595f3a0"
 default = true
+branch = "pr/1.3.1"
 
 # ── sqlite ────────────────────────────────────────────────────────────
-# Single version: latest only
+# 0.1.0 — pinned to the commit before the release bump
+# 0.1.1 — latest, default
+#
+# The commit is pinned because the branch is the release line of the
+# package and the pin names the exact tree that was tested: the native
+# settings of the package live in the section Owl reads, so the linker
+# knows about `sqlite3` and the package links.
 
 [[packages]]
 name = "sqlite"
@@ -116,26 +184,62 @@ language = ">=0.15.0"
 method = "clone"
 repo = "mire-lang/sqlite"
 ref = "release/v0.1.0"
-commit = "4fbc6fef0c703920c2bcb3cc2a70c20ed9445775"
+commit = "6cdfe6df655d6e81e78d6a3d4a54d5c9a9d6144c"
+default = false
+branch = "release/v0.1.0"
+
+[[packages]]
+name = "sqlite"
+version = "0.1.1"
+description = "SQLite bindings for Mire (direct FFI)"
+author = "mire-lang"
+compiler = ">=0.15.0"
+abi = 1
+language = ">=0.15.0"
+method = "clone"
+repo = "mire-lang/sqlite"
+ref = "release/v0.1.0"
+commit = "7a0b61aca6f4fe495f12424507836f5730f51320"
 default = true
 branch = "release/v0.1.0"
 
 # ── wasm ──────────────────────────────────────────────────────────────
-# Single version: latest only
+# 0.3.1 — pinned to the commit before the release bump
+# 0.3.2 — latest, default
+#
+# The package lives in `mire-lang/wasm-lib`: `mire-lang/wasm` holds an
+# earlier snapshot of the same package. The branch `latest` carries the
+# version that calls the platform layer of the standard library.
 
 [[packages]]
 name = "wasm"
-version = "0.3.0"
+version = "0.3.1"
 description = "WASI host primitives for Mire (host, memory)"
 author = "mire-lang"
 compiler = ">=0.15.0"
 abi = 1
 language = ">=0.15.0"
 method = "clone"
-repo = "mire-lang/wasm"
-ref = "main"
-commit = ""
+repo = "mire-lang/wasm-lib"
+ref = "latest"
+commit = "ff998a0ebfbc357c546a26a2f90d9fd7683d2d4a"
+default = false
+branch = "latest"
+
+[[packages]]
+name = "wasm"
+version = "0.3.2"
+description = "WASI host primitives for Mire (host, memory)"
+author = "mire-lang"
+compiler = ">=0.15.0"
+abi = 1
+language = ">=0.15.0"
+method = "clone"
+repo = "mire-lang/wasm-lib"
+ref = "latest"
+commit = "2d82feccc137b788361b83f8742de615de24e518"
 default = true
+branch = "latest"
 
 # ── avenys ────────────────────────────────────────────────────────────
 # Compiler package (not a library, but tracked in registry)
@@ -143,7 +247,7 @@ default = true
 [[packages]]
 name = "avenys"
 version = "4.4.44"
-description = "Mire compiler (Avenys) — compiler binary and runtime/PAL sources"
+description = "Mire compiler (Avenys) — compiler binary and runtime sources"
 author = "mire-lang"
 compiler = ">=0.15.0"
 abi = 1
@@ -175,6 +279,10 @@ default = true
 
 # ── ilogical ──────────────────────────────────────────────────────────
 # Logical data processing: values, JSON, TOML, binary, schemas, HTTP, URLs
+#
+# The branch carries the version that reaches the host through the platform
+# layer of the standard library. `main` carries the version that declares
+# the symbols of the C platform layer, which the compiler no longer has.
 
 [[packages]]
 name = "ilogical"
@@ -186,7 +294,24 @@ abi = 1
 language = ">=0.15.0"
 method = "clone"
 repo = "mire-lang/ilogical"
-ref = "main"
-commit = "a5264d89de8f0d888f301fdc842fa8a9fdf9b969"
-default = true
+ref = "fix/platform-layer-in-mire"
+commit = "bb2eaaf9788052b832466e1e68cbb0d163f64af4"
+default = false
+branch = "fix/platform-layer-in-mire"
 install_path = "~/.owl/libs/ilogical@0.1.0"
+
+[[packages]]
+name = "ilogical"
+version = "0.1.1"
+description = "Logical data processing for Mire: values, JSON, TOML, binary, schemas, encoding, HTTP and URLs"
+author = "mire-lang"
+compiler = ">=0.15.0"
+abi = 1
+language = ">=0.15.0"
+method = "clone"
+repo = "mire-lang/ilogical"
+ref = "fix/platform-layer-in-mire"
+commit = "639b01f397a58aa039b4ac888a85c22bc0754bab"
+default = true
+branch = "fix/platform-layer-in-mire"
+install_path = "~/.owl/libs/ilogical@0.1.1"

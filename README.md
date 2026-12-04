@@ -8,13 +8,13 @@ Repository: https://github.com/mire-lang/libs
 
 | Package | Version(s) | Method | Description | Repository |
 |---------|------------|--------|-------------|------------|
-| mire | 2.1.0-beta (default), 1.2.4 | clone | Core library — vec, map, str, maybe, result, arr, std macros | https://github.com/mire-lang/mire-lib |
-| kioto | 3.1.0 (default), 2.5.0 | clone | Standard library — core types, collections, I/O, networking, crypto | https://github.com/mire-lang/Kioto |
-| sdl | 1.3.1 | clone | SDL2 + SDL3 bindings — video, rendering, audio, events | https://github.com/mire-lang/SDL |
-| sqlite | 0.1.0 | clone | SQLite FFI bindings | https://github.com/mire-lang/sqlite |
-| wasm | 0.3.0 | clone | WASI host primitives — `host` and `memory` | https://github.com/mire-lang/wasm |
-| ilogical | 0.1.0 | clone | Logical data processing — values, JSON, TOML, binary, schemas, encoding, URLs, web types | https://github.com/mire-lang/ilogical |
-| avenys | 4.4.44 | release | Mire compiler — compiler binary and runtime/PAL sources | https://github.com/mire-lang/Avenys-rust |
+| mire | 2.1.5-beta (default), 2.1.4-beta, 1.2.4 | clone | Core library — vec, map, str, maybe, result, arr, std macros | https://github.com/mire-lang/mire-lib |
+| kioto | 3.1.1 (default), 3.1.0, 2.5.0 | clone | Standard library — core types, collections, I/O, networking, crypto | https://github.com/mire-lang/Kioto |
+| sdl | 1.3.2 (default), 1.3.1 | clone | SDL2 + SDL3 bindings — video, rendering, audio, events | https://github.com/mire-lang/SDL |
+| sqlite | 0.1.1 (default), 0.1.0 | clone | SQLite FFI bindings | https://github.com/mire-lang/sqlite |
+| wasm | 0.3.2 (default), 0.3.1 | clone | WASI host primitives — `host` and `memory` | https://github.com/mire-lang/wasm-lib |
+| ilogical | 0.1.1 (default), 0.1.0 | clone | Logical data processing — values, JSON, TOML, binary, schemas, encoding, URLs, web types | https://github.com/mire-lang/ilogical |
+| avenys | 4.4.44 | release | Mire compiler — compiler binary and runtime sources | https://github.com/mire-lang/Avenys-rust |
 | owl | 1.6.12 | release | Package & project manager for Mire | https://github.com/mire-lang/owl |
 
 Two install methods are supported by `owl install`:
@@ -23,6 +23,30 @@ Two install methods are supported by `owl install`:
   (pinned by `ref` and `commit`).
 - `method = "release"` — owl downloads the signed release asset from GitHub,
   verifies its SHA-256, and extracts it.
+
+### The branches the packages are installed from
+
+The entry names the branch that carries the code the entry describes. The
+packages of the platform-layer migration are therefore installed from their
+migration branches:
+
+| Package | Version | Branch |
+|---------|---------|--------|
+| mire | 2.1.5-beta | `feature/pal-handle-table` |
+| kioto | 3.1.1 | `Kioto-V3.0.0` |
+| sqlite | 0.1.1 | `release/v0.1.0` (pinned to the commit that links the package) |
+| wasm | 0.3.2 | `latest` of `mire-lang/wasm-lib` |
+| ilogical | 0.1.1 | `fix/platform-layer-in-mire` |
+
+The other branches carry the code from before the migration: the standard
+library without the `pal_` names for its platform categories, the standard
+library of Kioto with its declarations of the C platform layer, the SQLite
+package with its bridge, the WASM package in its earlier snapshot. A package
+installed from one of those does not build against the migrated compiler.
+
+The version that a branch carries is the version the package declares. The
+SDL package is installed from `pr/1.3.1`, which declares 1.3.2; `master`
+still declares 1.3.1 and the registry pins that older tree by commit.
 
 ## Structure
 
@@ -61,7 +85,7 @@ verifies `reg/index.toml.sig` on every sync and refuses to use an unsigned or
 invalid index.
 
 The signing key was rotated on 2026-11-12 (serial 64) because the previous
-private key was lost. The index is at serial 65 as of 2026-11-25. See [docs/KEY-ROTATION.md](docs/KEY-ROTATION.md) for the
+private key was lost. The index is at serial 72 as of 2026-12-04. See [docs/KEY-ROTATION.md](docs/KEY-ROTATION.md) for the
 current public key, its fingerprint and the re-signing procedure. Clients that
 already trusted the retired key must re-add the registry once.
 

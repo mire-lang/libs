@@ -85,7 +85,7 @@ verifies `reg/index.toml.sig` on every sync and refuses to use an unsigned or
 invalid index.
 
 The signing key was rotated on 2026-11-12 (serial 64) because the previous
-private key was lost. The index is at serial 71 as of 2026-12-04. See [docs/KEY-ROTATION.md](docs/KEY-ROTATION.md) for the
+private key was lost. The index is at serial 72 as of 2026-12-04. See [docs/KEY-ROTATION.md](docs/KEY-ROTATION.md) for the
 current public key, its fingerprint and the re-signing procedure. Clients that
 already trusted the retired key must re-add the registry once.
 

@@ -24,6 +24,29 @@ Two install methods are supported by `owl install`:
 - `method = "release"` — owl downloads the signed release asset from GitHub,
   verifies its SHA-256, and extracts it.
 
+### The branches the packages are installed from
+
+The entry names the branch that carries the code the entry describes. The
+packages of the platform-layer migration are therefore installed from their
+migration branches:
+
+| Package | Version | Branch |
+|---------|---------|--------|
+| mire | 2.1.4-beta | `feature/pal-handle-table` |
+| kioto | 3.1.0 | `Kioto-V3.0.0` |
+| sqlite | 0.1.0 | `release/v0.1.0` (pinned to the commit that fixes the runtime symbol) |
+| wasm | 0.3.1 | `latest` of `mire-lang/wasm-lib` |
+| ilogical | 0.1.0 | `fix/platform-layer-in-mire` |
+
+The other branches carry the code from before the migration: the standard
+library without the `pal_` names for its platform categories, the standard
+library of Kioto with its declarations of the C platform layer, the SQLite
+package with its bridge, the WASM package in its earlier snapshot. A package
+installed from one of those does not build against the migrated compiler.
+
+The version that a branch carries is the version the package declares. The
+SDL package is installed from `master`, which declares 1.3.1.
+
 ## Structure
 
 ```
@@ -61,7 +84,7 @@ verifies `reg/index.toml.sig` on every sync and refuses to use an unsigned or
 invalid index.
 
 The signing key was rotated on 2026-11-12 (serial 64) because the previous
-private key was lost. The index is at serial 66 as of 2026-12-04. See [docs/KEY-ROTATION.md](docs/KEY-ROTATION.md) for the
+private key was lost. The index is at serial 67 as of 2026-12-04. See [docs/KEY-ROTATION.md](docs/KEY-ROTATION.md) for the
 current public key, its fingerprint and the re-signing procedure. Clients that
 already trusted the retired key must re-add the registry once.
 

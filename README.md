@@ -14,7 +14,7 @@ Repository: https://github.com/mire-lang/libs
 | sqlite | 0.1.0 | clone | SQLite FFI bindings | https://github.com/mire-lang/sqlite |
 | wasm | 0.3.0 | clone | WASI host primitives — `host` and `memory` | https://github.com/mire-lang/wasm |
 | ilogical | 0.1.0 | clone | Logical data processing — values, JSON, TOML, binary, schemas, encoding, URLs, web types | https://github.com/mire-lang/ilogical |
-| avenys | 4.4.44 | release | Mire compiler — compiler binary and runtime/PAL sources | https://github.com/mire-lang/Avenys-rust |
+| avenys | 4.4.44 | release | Mire compiler — compiler binary and runtime sources | https://github.com/mire-lang/Avenys-rust |
 | owl | 1.6.12 | release | Package & project manager for Mire | https://github.com/mire-lang/owl |
 
 Two install methods are supported by `owl install`:

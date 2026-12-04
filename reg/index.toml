@@ -122,18 +122,22 @@ branch = "release/v0.1.0"
 
 # ── wasm ──────────────────────────────────────────────────────────────
 # Single version: latest only
+#
+# The package lives in `mire-lang/wasm-lib`: `mire-lang/wasm` holds an
+# earlier snapshot of the same package. The branch `latest` carries the
+# version that calls the platform layer of the standard library.
 
 [[packages]]
 name = "wasm"
-version = "0.3.0"
+version = "0.3.1"
 description = "WASI host primitives for Mire (host, memory)"
 author = "mire-lang"
 compiler = ">=0.15.0"
 abi = 1
 language = ">=0.15.0"
 method = "clone"
-repo = "mire-lang/wasm"
-ref = "main"
+repo = "mire-lang/wasm-lib"
+ref = "latest"
 commit = ""
 default = true
 

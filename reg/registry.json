@@ -1,9 +1,9 @@
 {
   "name": "MOR",
   "protocol": 1,
-  "serial": 72,
-  "generated": "2026-12-04T00:00:00Z",
-  "expires": "2027-01-03T00:00:00Z",
+  "serial": 73,
+  "generated": "2026-12-06T00:00:00Z",
+  "expires": "2027-01-05T00:00:00Z",
   "public-key": "MCowBQYDK2VwAyEABsAYY6MxBE8KLOIcEesufcufkCLJMiOyeLcayCq2QGk=",
   "public-key-raw": "BsAYY6MxBE8KLOIcEesufcufkCLJMiOyeLcayCq2QGk=",
   "trust-policy": 1,

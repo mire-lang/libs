@@ -39,7 +39,7 @@ migration branches:
 | ilogical | 0.1.1 | `fix/platform-layer-in-mire` |
 
 The other branches carry the code from before the migration: the standard
-library without the `pal_` names for its platform categories, the standard
+library without the namespace rule for its platform categories, the standard
 library of Kioto with its declarations of the C platform layer, the SQLite
 package with its bridge, the WASM package in its earlier snapshot. A package
 installed from one of those does not build against the migrated compiler.
@@ -85,7 +85,7 @@ verifies `reg/index.toml.sig` on every sync and refuses to use an unsigned or
 invalid index.
 
 The signing key was rotated on 2026-11-12 (serial 64) because the previous
-private key was lost. The index is at serial 74 as of 2026-12-07. See [docs/KEY-ROTATION.md](docs/KEY-ROTATION.md) for the
+private key was lost. The index is at serial 75 as of 2026-12-07. See [docs/KEY-ROTATION.md](docs/KEY-ROTATION.md) for the
 current public key, its fingerprint and the re-signing procedure. Clients that
 already trusted the retired key must re-add the registry once.
 

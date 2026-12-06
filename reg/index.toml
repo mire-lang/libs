@@ -77,10 +77,11 @@ install_path = "~/.owl/libs/kioto@3.1.1"
 # 2.1.5-beta — latest, default (feature/pal-handle-table branch),
 #             symlink mire -> mire@2.1.5-beta
 #
-# The branch carries the version that publishes every category of the
-# platform layer under a `pal_` name as well, and the handle table the
-# categories share. `main` carries the platform layer without them, so a
-# package that loads `mire::pal::pal_fs` does not find it there.
+# The branch carries the version with the platform layer's namespace rule:
+# a category keeps its short name unless another module claimed it first, in
+# which case the category answers under its canonical path (`pal.fs`) and the
+# loader warns about the duplicate. `main` carries the platform layer without
+# the rule, so a package that loads `mire::pal::fs` does not find it there.
 
 [[packages]]
 name = "mire"

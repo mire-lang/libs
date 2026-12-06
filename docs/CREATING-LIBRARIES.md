@@ -185,9 +185,19 @@ pub fn my_func: (arg :&str) :bool {
 ```
 
 A category and a module of the same name would put two different `fs::write`
-declarations under one name in the same program, so every category is
-published twice: under its own name and under a `pal_` name. A library that
-has an `fs` module of its own loads `mire::pal::pal_fs` instead.
+declarations under one name in the same program. The loader gives the short
+name to the first module loaded and assigns the other its canonical path
+(`pal.fs` in this case), with a warning about the duplicate. The short form
+therefore follows load order; a library with an `fs` module of its own should
+spell the call with the canonical path, which always names the category:
+
+```mire
+load mire::pal::fs
+
+pub fn my_func: (arg :&str) :bool {
+    return mire::pal::fs::exists(arg)
+}
+```
 
 The calls are named by the category, so a library that wants its own
 vocabulary wraps them in a private module:
@@ -196,9 +206,9 @@ vocabulary wraps them in a private module:
 # _externs.mire (private submodule)
 module _externs
 
-load mire::pal::pal_fs
+load mire::pal::fs
 
-pub fn my_exists: (path :&str) :bool { return mire::pal::pal_fs::exists(path) }
+pub fn my_exists: (path :&str) :bool { return mire::pal::fs::exists(path) }
 ```
 
 A library that needs its own C interop declares the extern itself:

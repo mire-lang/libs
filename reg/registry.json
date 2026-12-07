@@ -1,7 +1,7 @@
 {
   "name": "MOR",
   "protocol": 1,
-  "serial": 76,
+  "serial": 77,
   "generated": "2026-12-07T00:00:00Z",
   "expires": "2027-01-06T00:00:00Z",
   "public-key": "MCowBQYDK2VwAyEABsAYY6MxBE8KLOIcEesufcufkCLJMiOyeLcayCq2QGk=",
@@ -84,15 +84,23 @@
     },
     "avenys": {
       "versions": [
-        "4.4.44"
+        "4.4.44",
+        "4.4.49"
       ],
-      "default": "4.4.44"
+      "default": "4.4.49",
+      "branches": {
+        "4.4.49": "migrate/pal-to-mire"
+      }
     },
     "owl": {
       "versions": [
-        "1.6.12"
+        "1.6.12",
+        "1.6.15"
       ],
-      "default": "1.6.12"
+      "default": "1.6.15",
+      "branches": {
+        "1.6.15": "fix/owl-dependency-resolve-segfault"
+      }
     }
   },
   "total_packages": 8

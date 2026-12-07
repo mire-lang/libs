@@ -187,9 +187,10 @@ pub fn my_func: (arg :&str) :bool {
 A category and a module of the same name would put two different `fs::write`
 declarations under one name in the same program. The loader gives the short
 name to the first module loaded and assigns the other its canonical path
-(`pal.fs` in this case), with a warning about the duplicate. The short form
-therefore follows load order; a library with an `fs` module of its own should
-spell the call with the canonical path, which always names the category:
+(`pal.fs` in this case), and records the duplicate as `W0050
+duplicate_namespace`. The short form therefore follows load order; a library
+with an `fs` module of its own should spell the call with the canonical path,
+which always names the category:
 
 ```mire
 load mire::pal::fs
@@ -210,6 +211,16 @@ load mire::pal::fs
 
 pub fn my_exists: (path :&str) :bool { return mire::pal::fs::exists(path) }
 ```
+
+The same rule reaches the runtime bindings of the standard library. They live
+in `mire::aux::pal`, and a library that calls them spells the canonical path
+(`mire::aux::pal::bytes_alloc`), because the short name `pal` belongs to the
+umbrella of the platform layer and a program that loads it takes that name
+first.
+
+A build that refuses to leave an ambiguity in place can deny the warning:
+`--deny W0050` turns the duplicate into an error, so the build fails instead
+of choosing for the program.
 
 A library that needs its own C interop declares the extern itself:
 
@@ -252,14 +263,54 @@ pub fn main: () {
 
 ## Registry
 
-Published libraries are listed in `registry.toml`:
+The `mire-lang/libs` repository is the central registry (MOR). A published
+library is a `[[packages]]` entry in `reg/index.toml`:
 
 ```toml
-[published]
-mylib = "0.1.0"
+[[packages]]
+name = "mylib"
+version = "0.1.0"
+description = "What the library is for"
+author = "mire-lang"
+compiler = ">=0.15.0"
+abi = 1
+language = ">=0.15.0"
+method = "clone"
+repo = "mire-lang/mylib"
+ref = "main"
+commit = "0000000000000000000000000000000000000000"
+default = true
+branch = "main"
+install_path = "~/.owl/libs/mylib@0.1.0"
 ```
 
-The `mire-lang/libs` repository is the central registry. Submit a PR to add your library.
+The `commit` is the tree the entry describes: `owl install` clones the branch
+and refuses the install when the commit does not match, so the entry names
+the code that was tested. The other method is `method = "release"`, which
+publishes a tarball on GitHub and names the asset with its SHA-256.
+
+The entry is signed with the registry key and published with the metadata in
+`reg/registry.json`: the serial increases with every change of the index, the
+version lists follow the entries, and the index is re-signed in the same
+commit. The procedure is in [KEY-ROTATION.md](KEY-ROTATION.md).
+
+Submit a PR to add your library.
+
+## Versions
+
+The version of a package is the one its manifest declares, and the manifest
+of a package that depends on another names the version it builds against:
+
+```toml
+[dependencies]
+mire = { path = "~/.owl/libs/mire", version = "2.1.5-beta" }
+kioto = { path = "~/.owl/libs/kioto", version = "3.1.1" }
+```
+
+The lockfile then says which version of the ecosystem the package was
+resolved against, and the registry entry says which tree of that version an
+install gets. A package that names a version it does not build against is a
+package that breaks on the next migration.
 
 ## Testing
 

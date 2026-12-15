@@ -91,6 +91,9 @@ reviewed it and with the trailer named above. It covers:
 - the standard library: the tools that check the package in Mire itself,
   the cell two threads share, the arguments of a child process, and the
   tests that now name the answer they expect;
+- the package manager: the protocol codec reads the byte at an offset
+  again, and the decoded messages can be read by the caller that decodes
+  them, which the compiler that checks the language asks for;
 - the documentation: the pages of `docs/` reviewed against the behavior of
   the compiler, the examples of the documentation compiled, the links
   checked.

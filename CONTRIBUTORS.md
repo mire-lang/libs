@@ -94,6 +94,9 @@ reviewed it and with the trailer named above. It covers:
 - the package manager: the protocol codec reads the byte at an offset
   again, and the decoded messages can be read by the caller that decodes
   them, which the compiler that checks the language asks for;
+- the bindings of SQLite: the out-parameters of the API are mutable
+  references, which is what the compiler that checks the language asks for
+  of a function that writes through a pointer;
 - the documentation: the pages of `docs/` reviewed against the behavior of
   the compiler, the examples of the documentation compiled, the links
   checked.

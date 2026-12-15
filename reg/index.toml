@@ -320,7 +320,7 @@ language = ">=0.15.0"
 method = "clone"
 repo = "mire-lang/owl"
 ref = "fix/owl-dependency-resolve-segfault"
-commit = "1e52e969d4534d485b35398cf854bec2d24a38b1"
+commit = "020da4223a8c9f067bcd4dc83eb0f4e30dcdaff9"
 default = true
 branch = "fix/owl-dependency-resolve-segfault"
 install_path = "~/.owl/libs/owl@1.6.15"

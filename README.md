@@ -14,7 +14,7 @@ Repository: https://github.com/mire-lang/libs
 | sqlite | 0.1.1 (default), 0.1.0 | clone | SQLite FFI bindings | https://github.com/mire-lang/sqlite |
 | wasm | 0.3.2 (default), 0.3.1 | clone | WASI host primitives — `host` and `memory` | https://github.com/mire-lang/wasm-lib |
 | ilogical | 0.1.1 (default), 0.1.0 | clone | Logical data processing — values, JSON, TOML, binary, schemas, encoding, URLs, web types | https://github.com/mire-lang/ilogical |
-| avenys | 4.4.49 (default), 4.4.44 | clone (4.4.49), release (4.4.44) | Mire compiler — compiler binary and runtime sources | https://github.com/mire-lang/Avenys-rust |
+| avenys | 4.4.58 (default), 4.4.44 | clone (4.4.58), release (4.4.44) | Mire compiler — compiler binary and runtime sources | https://github.com/mire-lang/Avenys-rust |
 | owl | 1.6.15 (default), 1.6.12 | clone (1.6.15), release (1.6.12) | Package & project manager for Mire | https://github.com/mire-lang/owl |
 
 Two install methods are supported by `owl install`:
@@ -43,7 +43,7 @@ migration branches:
 | sqlite | 0.1.1 | `release/v0.1.0` (pinned to the commit that links the package) |
 | wasm | 0.3.2 | `latest` of `mire-lang/wasm-lib` |
 | ilogical | 0.1.1 | `fix/platform-layer-in-mire` |
-| avenys | 4.4.49 | `migrate/pal-to-mire` |
+| avenys | 4.4.58 | `migrate/pal-to-mire` |
 | owl | 1.6.15 | `fix/owl-dependency-resolve-segfault` |
 
 The other branches carry the code from before the migration: the standard
@@ -98,7 +98,7 @@ verifies `reg/index.toml.sig` on every sync and refuses to use an unsigned or
 invalid index.
 
 The signing key was rotated on 2026-11-12 (serial 64) because the previous
-private key was lost. The index is at serial 86 as of 2026-12-16. See [docs/KEY-ROTATION.md](docs/KEY-ROTATION.md) for the
+private key was lost. The index is at serial 87 as of 2026-12-16. See [docs/KEY-ROTATION.md](docs/KEY-ROTATION.md) for the
 current public key, its fingerprint and the re-signing procedure. Clients that
 already trusted the retired key must re-add the registry once.
 

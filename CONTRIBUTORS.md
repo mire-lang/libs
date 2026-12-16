@@ -101,6 +101,8 @@ reviewed it and with the trailer named above. It covers:
   of a function that writes through a pointer;
 - the widgets: the fields of the data of a widget are public, which is what
   the compiler that checks the language asks for of a value the caller reads;
+- the fixture of the older protocol: its index is signed with the key its
+  document names, instead of a placeholder that verified nothing;
 - the documentation: the pages of `docs/` reviewed against the behavior of
   the compiler, the examples of the documentation compiled, the links
   checked.

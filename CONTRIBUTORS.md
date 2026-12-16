@@ -90,9 +90,16 @@ reviewed it and with the trailer named above. It covers:
   the overflow of the arithmetic of `gcd` and `isqrt`;
 - the compiler, once more: the values a struct keeps outlive the scope that
   owned them, and the fields of a widget are read by the caller;
+- the compiler, once more again: a holder of a value releases only the value
+  it owns — a local that aliased a global, a parameter that was rebound, a
+  value that came back to the caller as an alias and a global that took the
+  value of a parameter are four shapes of the same fault;
 - the standard library: the tools that check the package in Mire itself,
   the cell two threads share, the arguments of a child process, and the
   tests that now name the answer they expect;
+- the standard library, once more: the examples of the documentation and the
+  links between the pages are checked in Mire, with tools of the package,
+  so the check of the documentation needs nothing but the compiler;
 - the package manager: the protocol codec reads the byte at an offset
   again, and the decoded messages can be read by the caller that decodes
   them, which the compiler that checks the language asks for;
@@ -105,7 +112,8 @@ reviewed it and with the trailer named above. It covers:
   document names, instead of a placeholder that verified nothing;
 - the documentation: the pages of `docs/` reviewed against the behavior of
   the compiler, the examples of the documentation compiled, the links
-  checked.
+  checked — and the two checks that did that work are written in Mire now,
+  in the standard library.
 
 ## How to read the history
 

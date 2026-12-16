@@ -63,8 +63,8 @@ credit**. What each of them wrote is said here.
 | Identity | Repositories | What it wrote |
 |---|---|---|
 | `Avenys <avenys@mire.local>` | `avenys` (211), `libs` (24), `mire-lang.github.io` (5) | The bulk of the compiler under the name of the project itself, and the entries of the registry index — the versions, the branches and the commits the packages are installed from |
-| `Evelyn <evelyn@arch.local>` | `avenys` (306) | The compiler: the parser, the type checker, the middle representation, the back end, the incremental cache and the runtime that goes with them |
-| `Evelyn <evelyn@mire-lang.org>` | `kioto` (71), `mire` (19), `stress` (14), `token` (14), `sdl` (12), `blu` (10), `owl` (6), `avenys` (5), `libs` (3), `registry` (2), `sqlite` (1), `wasm` (1), `grammar` (3) | The standard library and the packages around it: the modules of `kioto`, the collection and the platform layer of `mire`, the bindings, the benchmark packages and the grammar |
+| `Evelyn <evelyn@arch.local>` | `avenys` (302) | The compiler: the parser, the type checker, the middle representation, the back end, the incremental cache and the runtime that goes with them |
+| `Evelyn <evelyn@mire-lang.org>` | `kioto` (71), `mire` (19), `stress` (14), `token` (14), `sdl` (12), `blu` (10), `owl` (6), `avenys` (5), `registry` (7), `libs` (3), `sqlite` (1), `wasm` (1), `grammar` (3) | The standard library and the packages around it: the modules of `kioto`, the collection and the platform layer of `mire`, the bindings, the benchmark packages and the grammar |
 | `Evelyn <evelyn@eve.dev>` | `avenys` (6) | The same agent under another machine name |
 | `Evelyn <evelyn@evile.net>` | `avenys` (3), `owl` (1) | The same agent under another machine name |
 | `Evelyn <evelyn@localhost>` | `libs` (5) | The same agent under another machine name |

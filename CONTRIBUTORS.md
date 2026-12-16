@@ -88,6 +88,8 @@ reviewed it and with the trailer named above. It covers:
   map, the mark of a managed string, the lock of the managed allocator, the
   contract of the standard streams, the descriptor of the standard input,
   the overflow of the arithmetic of `gcd` and `isqrt`;
+- the compiler, once more: the values a struct keeps outlive the scope that
+  owned them, and the fields of a widget are read by the caller;
 - the standard library: the tools that check the package in Mire itself,
   the cell two threads share, the arguments of a child process, and the
   tests that now name the answer they expect;
@@ -97,6 +99,8 @@ reviewed it and with the trailer named above. It covers:
 - the bindings of SQLite: the out-parameters of the API are mutable
   references, which is what the compiler that checks the language asks for
   of a function that writes through a pointer;
+- the widgets: the fields of the data of a widget are public, which is what
+  the compiler that checks the language asks for of a value the caller reads;
 - the documentation: the pages of `docs/` reviewed against the behavior of
   the compiler, the examples of the documentation compiled, the links
   checked.

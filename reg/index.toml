@@ -281,7 +281,7 @@ language = ">=0.15.0"
 method = "clone"
 repo = "mire-lang/Avenys-rust"
 ref = "migrate/pal-to-mire"
-commit = "9b9b6fdf75487cc7415e638a3560af3b4ce51cf0"
+commit = "5a5e03d8a87b1d1678913c284cebfc7a9aad64a6"
 default = true
 branch = "migrate/pal-to-mire"
 install_path = "~/.owl/libs/avenys@4.4.49"

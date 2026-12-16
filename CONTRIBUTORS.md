@@ -113,7 +113,14 @@ reviewed it and with the trailer named above. It covers:
 - the documentation: the pages of `docs/` reviewed against the behavior of
   the compiler, the examples of the documentation compiled, the links
   checked — and the two checks that did that work are written in Mire now,
-  in the standard library.
+  in the standard library;
+- the workflows of the compiler and of the package manager: the compiler
+  compiles every library of the ecosystem against itself, and the package
+  manager builds and runs its suite against the libraries it is built with;
+- the notes of the releases of the compiler that came since 4.4.49, which
+  were in the history of the branch and in neither the readme nor the
+  changelog, and the commands of the uninstaller, which were in one block
+  and are a block of their own each now.
 
 ## How to read the history
 

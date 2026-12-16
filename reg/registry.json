@@ -1,7 +1,7 @@
 {
   "name": "MOR",
   "protocol": 1,
-  "serial": 86,
+  "serial": 87,
   "generated": "2026-12-16T00:00:00Z",
   "expires": "2027-01-15T00:00:00Z",
   "public-key": "MCowBQYDK2VwAyEABsAYY6MxBE8KLOIcEesufcufkCLJMiOyeLcayCq2QGk=",
@@ -85,11 +85,11 @@
     "avenys": {
       "versions": [
         "4.4.44",
-        "4.4.49"
+        "4.4.58"
       ],
-      "default": "4.4.49",
+      "default": "4.4.58",
       "branches": {
-        "4.4.49": "migrate/pal-to-mire"
+        "4.4.58": "migrate/pal-to-mire"
       }
     },
     "owl": {

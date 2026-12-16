@@ -251,7 +251,7 @@ branch = "latest"
 # Compiler package (not a library, but tracked in registry)
 #
 # 4.4.44 — the published release, the compiler from before the migration
-# 4.4.49 — the compiler of the migration, the one that knows the rule of
+# 4.4.58 — the compiler of the migration, the one that knows the rule of
 #           the namespaces; its release asset is not published yet, so the
 #           entry names the branch and the commit that carry it
 
@@ -272,7 +272,7 @@ default = false
 
 [[packages]]
 name = "avenys"
-version = "4.4.49"
+version = "4.4.58"
 description = "Mire compiler (Avenys) — compiler binary and runtime sources"
 author = "mire-lang"
 compiler = ">=0.15.0"
@@ -281,10 +281,10 @@ language = ">=0.15.0"
 method = "clone"
 repo = "mire-lang/Avenys-rust"
 ref = "migrate/pal-to-mire"
-commit = "89e1e226eb5ddf3fac77d49db2454689f0c75e2d"
+commit = "1eca283574e9a84adcaddc2b8fc04011dc9ed2f7"
 default = true
 branch = "migrate/pal-to-mire"
-install_path = "~/.owl/libs/avenys@4.4.49"
+install_path = "~/.owl/libs/avenys@4.4.58"
 
 # ── owl ───────────────────────────────────────────────────────────────
 # Package manager (not a library, but tracked in registry)
@@ -320,7 +320,7 @@ language = ">=0.15.0"
 method = "clone"
 repo = "mire-lang/owl"
 ref = "fix/owl-dependency-resolve-segfault"
-commit = "c8b4cdb6e0276553b2e518bd452f171cf57946cf"
+commit = "7606eccdeb66f1b2b0a921b828f0707800586dbd"
 default = true
 branch = "fix/owl-dependency-resolve-segfault"
 install_path = "~/.owl/libs/owl@1.6.15"

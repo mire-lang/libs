@@ -131,7 +131,7 @@ language = ">=0.15.0"
 method = "clone"
 repo = "mire-lang/mire-lib"
 ref = "feature/pal-handle-table"
-commit = "5b737ff9fe434d20eec25d524765aaec3c378dda"
+commit = "d4cd49319b756b9b439d170b31268ba15a240a6a"
 default = true
 branch = "feature/pal-handle-table"
 install_path = "~/.owl/libs/mire@2.1.5-beta"

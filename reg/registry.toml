@@ -14,8 +14,8 @@ libs = "~/.owl/libs"
 
 # Default symlinks for multi-version packages
 [symlinks]
-kioto = "kioto@3.1.0"
-mire = "mire@2.1.0-beta"
+kioto = "kioto@3.1.1"
+mire = "mire@2.1.5-beta"
 
 [exports]
 # Internal module exports for registry operations
